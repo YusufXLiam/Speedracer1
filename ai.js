@@ -1,5 +1,3 @@
-import { supabase } from './supabase.js';
-
 export function initAiAnalysis(video) {
   const panel = document.createElement('section');
   panel.className = 'card ai-card';
@@ -29,7 +27,8 @@ export function initAiAnalysis(video) {
   frame.append(video, overlay);
   const $ = id => document.getElementById(id);
   const status = (msg, type='') => { $('aiStatus').textContent = msg; $('aiStatus').className = 'status' + (type ? ' '+type : ''); };
-  let landmarker = null, calibrating = false, points = [], pxPerMeter = null, samples = [], poseFrames = 0, lastPose = null;
+  let landmarker = null, calibrating = false, points = [], pxPerMeter = null, samples = [], poseFrames = 0, lastPose = null, lastPoseAt = null;
+  video.addEventListener('loadedmetadata', () => { if (landmarker) $('aiRun').disabled = false; });
 
   function resizeOverlay() {
     const w = Math.max(1, video.clientWidth), h = Math.max(1, video.clientHeight);
@@ -103,7 +102,7 @@ export function initAiAnalysis(video) {
   $('aiRun').addEventListener('click',async()=>{
     if(!landmarker||!video.src||!(pxPerMeter>0)){status('Modell, Video und Kalibrierung werden benötigt.','error');return;}
     const oldTime=video.currentTime, wasPaused=video.paused;
-    samples=[];poseFrames=0;lastPose=null;$('aiRun').disabled=true;$('aiExport').disabled=true;
+    samples=[];poseFrames=0;lastPose=null;lastPoseAt=null;$('aiRun').disabled=true;$('aiExport').disabled=true;
     const duration=video.duration;
     if(!Number.isFinite(duration)||duration<=0){status('Videolänge konnte nicht gelesen werden.','error');$('aiRun').disabled=false;return;}
     const step=1/6, total=Math.ceil(duration/step);
@@ -122,13 +121,14 @@ export function initAiAnalysis(video) {
           const hip={x:(pose[23].x+pose[24].x)/2,y:(pose[23].y+pose[24].y)/2};
           const ankles=[pose[27],pose[28]].filter(p=>(p.visibility??0)>.4);
           let speed=0;
-          if(lastPose&&samples.length){
+          if(lastPose&&lastPoseAt!==null){
             const prev={x:(lastPose[23].x+lastPose[24].x)/2,y:(lastPose[23].y+lastPose[24].y)/2};
+            const dt=Math.max(.001,t-lastPoseAt);
             const dx=(hip.x-prev.x)*overlay.width,dy=(hip.y-prev.y)*overlay.height;
-            speed=Math.hypot(dx,dy)/pxPerMeter/step*3.6;
+            speed=Math.hypot(dx,dy)/pxPerMeter/dt*3.6;
           }
           samples.push({time:t,speed,hipX:hip.x,hipY:hip.y,ankleY:ankles.length?ankles.reduce((s,p)=>s+p.y,0)/ankles.length:null});
-          lastPose=pose;poseFrames++;drawPose(pose);
+          lastPose=pose;lastPoseAt=t;poseFrames++;drawPose(pose);
         } else samples.push({time:t,speed:0,hipX:null,hipY:null,ankleY:null});
         if(i%12===0){$('aiFrames').textContent=String(poseFrames);status('Analysiere Video: '+Math.round((i+1)/total*100)+' % · erkannte Posen: '+poseFrames);}
       }
