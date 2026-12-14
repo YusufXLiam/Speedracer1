@@ -1,78 +1,79 @@
 <!doctype html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101812">
-  <title>Speed Racer 1</title>
-  <style>
-    :root{color-scheme:dark;--bg:#0b100d;--panel:#141d17;--panel2:#1b2820;--line:#2b3a30;--text:#f2f7f2;--muted:#9aaba0;--lime:#b8f34a;--lime2:#d5ff78}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#263c25 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-    .wrap{max-width:1120px;margin:auto;padding:28px 22px 64px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:54px}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:-.04em;font-size:21px}.mark{width:38px;height:38px;border-radius:12px;background:var(--lime);color:#15200d;display:grid;place-items:center;font-size:21px}
-    .pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:12px}
-    .hero{max-width:720px;margin-bottom:32px}.eyebrow{color:var(--lime);font-weight:750;text-transform:uppercase;letter-spacing:.15em;font-size:11px}.hero h1{font-size:clamp(38px,7vw,68px);line-height:.98;letter-spacing:-.065em;margin:12px 0 18px}.hero h1 span{color:var(--lime)}.hero p{color:var(--muted);max-width:610px;margin:0;font-size:17px}
-    .layout{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}.card{background:linear-gradient(145deg,#17221a,#111914);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 60px #0003}.card h2{font-size:18px;margin:0 0 5px;letter-spacing:-.02em}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
-    .drop{border:1.5px dashed #536b50;background:#111a13;border-radius:18px;min-height:220px;display:grid;place-items:center;text-align:center;padding:24px;cursor:pointer;transition:.2s}.drop:hover{border-color:var(--lime);background:#172318}.upload-icon{width:48px;height:48px;border-radius:15px;background:#283b22;color:var(--lime);display:grid;place-items:center;font-size:25px;margin:0 auto 12px}.drop strong{display:block;font-size:16px}.drop small{display:block;color:var(--muted);margin-top:5px}.drop input{display:none}
-    video{width:100%;max-height:430px;background:#050705;border-radius:14px;margin-top:14px;display:none}.field{margin-top:18px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}.field input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#0d140f;color:var(--text);font:inherit;outline:none}.field input:focus{border-color:var(--lime)}.hint{color:var(--muted);font-size:12px;margin-top:7px}
-    .btn{width:100%;border:0;border-radius:13px;padding:14px 18px;background:var(--lime);color:#14200c;font-weight:850;font-size:15px;margin-top:20px;cursor:pointer}.btn:disabled{opacity:.45;cursor:not-allowed}.steps{display:grid;gap:12px;margin-top:20px}.step{display:flex;gap:12px;align-items:flex-start;padding:13px;border:1px solid var(--line);border-radius:14px;background:#101812}.num{flex:none;width:27px;height:27px;border-radius:9px;background:#2b3d22;color:var(--lime);display:grid;place-items:center;font-weight:800;font-size:12px}.step b{display:block;font-size:13px}.step span{display:block;color:var(--muted);font-size:12px;margin-top:2px}.notice{margin-top:18px;padding:13px 14px;border-radius:12px;background:#242417;border:1px solid #494729;color:#d4d0a3;font-size:12px}.footer{color:#708076;text-align:center;font-size:12px;margin-top:28px}
-    @media(max-width:760px){.wrap{padding:18px 14px 40px}.top{margin-bottom:38px}.layout{grid-template-columns:1fr}.hero{margin-bottom:24px}.card{padding:18px}.pill{font-size:11px}}
-  </style>
-</head>
-<body>
-  <main class="wrap">
-    <header class="top"><div class="brand"><div class="mark">↗</div> SPEED RACER 1</div><div class="pill">VIDEO-ANALYSE · BETA-AUFBAU</div></header>
-    <div id="supabaseStatus" class="pill" style="display:inline-flex;margin:-30px 0 24px;color:var(--muted)">Supabase wird verbunden …</div>\n    <section class="hero"><div class="eyebrow">Dein Lauf. Deine Daten.</div><h1>Finde heraus,<br>wie schnell du <span>wirklich</span> bist.</h1><p>Lade ein Laufvideo hoch. Richte anschließend die Messstrecke ein und bereite deine Geschwindigkeitsanalyse vor – optimiert für iPad, iPhone und PC.</p></section>
-    <section class="layout">
-      <div class="card">
-        <h2>1. Video hinzufügen</h2><p class="sub">Wähle ein Video von deinem Gerät aus.</p>
-        <label class="drop" for="videoFile"><span><span class="upload-icon">↑</span><strong>Video auswählen</strong><small>MP4, MOV, WebM und weitere unterstützte Formate</small><small>Dein Video wird hier zunächst nur lokal angezeigt.</small></span><input id="videoFile" type="file" accept="video/*"></label>
-        <video id="preview" controls playsinline></video>
-        <div class="field"><label for="distance">Bekannte Entfernung zwischen den Markierungen (Meter)</label><input id="distance" type="number" min="0.1" step="0.1" placeholder="z. B. 20"><div class="hint">Du kannst die Strecke später direkt im Video markieren. Eine automatische Entfernungsschätzung ist nicht immer zuverlässig.</div></div>
-        <button class="btn" id="continue" disabled>Video vorbereiten</button>
-      </div>
-      <aside class="card">
-        <h2>So funktioniert's</h2><p class="sub">Die geplante Analyse in drei Schritten.</p>
-        <div class="steps">
-          <div class="step"><div class="num">01</div><div><b>Video hochladen</b><span>Wähle den Lauf aus deiner Fotomediathek oder deinen Dateien.</span></div></div>
-          <div class="step"><div class="num">02</div><div><b>Strecke kalibrieren</b><span>Markiere Start und Ziel und gib die bekannte Entfernung an.</span></div></div>
-          <div class="step"><div class="num">03</div><div><b>Lauf analysieren</b><span>Geplant sind Momentan-, Durchschnitts- und Höchstgeschwindigkeit sowie ein Diagramm.</span></div></div>
-        </div>
-        <div class="notice"><b>Hinweis zur Genauigkeit:</b> Aus einem einzelnen normalen Video lassen sich reale Meter nicht sicher automatisch ableiten. Für belastbare Werte braucht die Analyse eine bekannte Entfernung oder eine geeignete Kamerakalibrierung.</div>
-      </aside>
-    </section>
-    <div class="footer">SPEED RACER 1 · Derzeitiger Projektstart – Videoanalyse und Supabase-Speicherung folgen.</div>
-  </main>
-  <script>
-    const fileInput=document.getElementById('videoFile');
-    const preview=document.getElementById('preview');
-    const continueButton=document.getElementById('continue');
-    let currentUrl=null;
-    fileInput.addEventListener('change',()=>{
-      const file=fileInput.files&&fileInput.files[0];
-      if(!file)return;
-      if(currentUrl)URL.revokeObjectURL(currentUrl);
-      currentUrl=URL.createObjectURL(file);
-      preview.src=currentUrl;preview.style.display='block';preview.load();
-      continueButton.disabled=false;
-      continueButton.textContent='Video ausgewählt – Analyse folgt';
-    });
-    continueButton.addEventListener('click',()=>{
-      const distance=document.getElementById('distance').value;
-      if(distance && Number(distance)<=0){alert('Bitte gib eine Entfernung größer als 0 Meter ein.');return;}
-      alert('Dein Video ist vorbereitet. Die eigentliche KI-Analyse und das Markieren der Strecke werden im nächsten Entwicklungsschritt ergänzt.');
-    });
-  </script>
-  <script type="module">
-    import { checkSupabase } from './supabase.js';
-    const status = document.getElementById('supabaseStatus');
-    checkSupabase().then(result => {
-      status.textContent = result.message;
-      status.style.borderColor = result.ok ? '#567a36' : '#796d38';
-      status.style.color = result.ok ? 'var(--lime)' : '#d4d0a3';
-    }).catch(() => {
-      status.textContent = 'Supabase-Client konnte nicht geladen werden';
-      status.style.color = '#d4d0a3';
-    });
-  </script>
-</body>
-</html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101812"><title>Speed Racer 1</title>
+<style>
+:root{color-scheme:dark;--bg:#0b100d;--panel:#141d17;--panel2:#1b2820;--line:#2b3a30;--text:#f2f7f2;--muted:#9aaba0;--lime:#b8f34a;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#263c25 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:24px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:42px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:-.04em;font-size:20px}.mark{width:38px;height:38px;border-radius:12px;background:var(--lime);color:#15200d;display:grid;place-items:center;font-size:22px}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:12px}
+.hero{max-width:720px;margin-bottom:28px}.eyebrow{color:var(--lime);font-weight:800;text-transform:uppercase;letter-spacing:.15em;font-size:11px}.hero h1{font-size:clamp(38px,7vw,66px);line-height:.98;letter-spacing:-.065em;margin:12px 0 16px}.hero h1 span{color:var(--lime)}.hero p{color:var(--muted);max-width:640px;margin:0;font-size:16px}
+.grid{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}.card{background:linear-gradient(145deg,#17221a,#111914);border:1px solid var(--line);border-radius:21px;padding:21px;box-shadow:0 18px 60px #0003;margin-bottom:18px}.card h2{font-size:18px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 17px}
+.drop{border:1.5px dashed #536b50;background:#111a13;border-radius:17px;min-height:145px;display:grid;place-items:center;text-align:center;padding:20px;cursor:pointer}.drop:hover{border-color:var(--lime)}.drop strong{display:block}.drop small{display:block;color:var(--muted);margin-top:5px}.drop input{display:none}
+video{width:100%;max-height:420px;background:#050705;border-radius:14px;margin-top:13px;display:none}
+.field{margin-top:16px}.field label{display:block;font-size:13px;font-weight:750;margin-bottom:7px}.field input{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:#0d140f;color:var(--text);font:inherit;min-width:0}.field input:focus{outline:1px solid var(--lime)}
+.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1}.btn{border:0;border-radius:12px;padding:12px 15px;background:var(--lime);color:#14200c;font-weight:850;font-size:14px;cursor:pointer;margin-top:12px}.btn.secondary{background:#26372a;color:var(--text);border:1px solid var(--line)}.btn.danger{background:#402222;color:#ffdada}.btn:disabled{opacity:.42;cursor:not-allowed}
+.hint,.muted{color:var(--muted);font-size:12px}.status{padding:10px 12px;border:1px solid var(--line);border-radius:11px;margin-top:12px;font-size:13px;color:var(--muted)}.status.good{color:var(--lime);border-color:#567a36}.status.warn{color:#e8d88c;border-color:#796d38}.status.error{color:#ffaaaa;border-color:#754444}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.metric{background:#0e1610;border:1px solid var(--line);border-radius:14px;padding:14px}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:25px;letter-spacing:-.04em;margin-top:3px}.steps{display:grid;gap:11px}.step{display:flex;gap:11px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:13px;background:#101812}.num{flex:none;width:26px;height:26px;border-radius:8px;background:#2b3d22;color:var(--lime);display:grid;place-items:center;font-weight:850;font-size:12px}.step b{display:block;font-size:13px}.step span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}.history-item{padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:13px}.history-item:last-child{border:0}.footer{text-align:center;color:#708076;font-size:12px;margin-top:18px}
+@media(max-width:760px){.wrap{padding:16px 13px 40px}.top{margin-bottom:30px}.grid{grid-template-columns:1fr}.card{padding:17px}.pill{font-size:10px}.hero{margin-bottom:22px}}
+@media print{body{background:white;color:#111}.top,.drop,.btn,.auth,.history,.footer,.steps,.notice,.hero p{display:none!important}.card,.metric{background:white;color:#111;box-shadow:none;border:1px solid #ccc}.metric span,.muted,.sub{color:#444}.grid{display:block}.card{break-inside:avoid}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="mark">↗</div>SPEED RACER 1</div><div class="pill">LAUFANALYSE · BETA</div></header>
+<section class="hero"><div class="eyebrow">Dein Lauf. Deine Daten.</div><h1>Wie schnell bist <span>du?</span></h1><p>Lade dein Video hoch, markiere Start und Ziel und berechne deine Durchschnittsgeschwindigkeit. Deine Videodatei bleibt auf deinem Gerät.</p></section>
+<div id="supabaseStatus" class="status">Supabase wird geprüft …</div>
+<div class="grid">
+<section>
+<div class="card">
+<h2>01 · Video auswählen</h2><p class="sub">Wähle ein Laufvideo aus deinen Dateien.</p>
+<label class="drop" for="videoFile"><span><strong>＋ Video auswählen</strong><small>MP4, MOV, WebM – abhängig vom Browser</small></span><input id="videoFile" type="file" accept="video/*"></label>
+<video id="preview" controls playsinline></video>
+<div class="field"><label for="distance">Bekannte Strecke (Meter)</label><input id="distance" type="number" min="0.1" step="0.1" placeholder="z. B. 30"></div>
+<div class="hint">Verwende die Entfernung zwischen den beiden Stellen, an denen du die Zeit misst.</div>
+<hr>
+<h2>02 · Start und Ziel markieren</h2><p class="sub">Spiele das Video ab und drücke die passende Taste genau beim Überqueren der Linie.</p>
+<div class="row"><button class="btn secondary" id="markStart" disabled>▶ Start markieren</button><button class="btn secondary" id="markEnd" disabled>🏁 Ziel markieren</button></div>
+<div class="metrics">
+<div class="metric"><span>Startzeit</span><strong id="startTime">–</strong></div>
+<div class="metric"><span>Zielzeit</span><strong id="endTime">–</strong></div>
+</div>
+<button class="btn" id="calculate" disabled>Geschwindigkeit berechnen</button>
+<div id="result" hidden>
+<div class="metrics">
+<div class="metric"><span>Durchschnitt</span><strong id="avg">–</strong></div>
+<div class="metric"><span>Laufzeit</span><strong id="elapsed">–</strong></div>
+<div class="metric"><span>Strecke</span><strong id="distanceOut">–</strong></div>
+<div class="metric"><span>Durchschnitt m/s</span><strong id="mps">–</strong></div>
+</div>
+<p class="hint">Die Höchstgeschwindigkeit und die Geschwindigkeit in jedem Videobild werden mit dieser manuellen Messung nicht ermittelt.</p>
+<div class="row"><button class="btn secondary" id="csv">CSV exportieren</button><button class="btn secondary" id="print">Als PDF drucken</button></div>
+</div>
+<div id="analysisStatus" class="status">Lade ein Video und gib eine bekannte Strecke ein.</div>
+</div>
+<div class="card auth">
+<h2>03 · Konto und Speicherung</h2><p class="sub">Optional: Melde dich an, um deine Ergebnisse in deinem Konto zu speichern.</p>
+<div id="signedOut">
+<div class="field"><label for="email">E-Mail</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
+<div class="field"><label for="password">Passwort</label><input id="password" type="password" autocomplete="current-password" placeholder="Mindestens 6 Zeichen"></div>
+<div class="row"><button class="btn" id="signIn">Anmelden</button><button class="btn secondary" id="signUp">Konto erstellen</button></div>
+</div>
+<div id="signedIn" hidden><div class="status good" id="userLabel">Angemeldet</div><button class="btn secondary" id="signOut">Abmelden</button><button class="btn" id="saveRun" disabled>Ergebnis speichern</button></div>
+<div class="history" id="historyBox" hidden><hr><h2>Deine letzten Läufe</h2><div id="historyList" class="muted">Noch keine gespeicherten Läufe.</div></div>
+<div id="authStatus" class="status">Du kannst die Messung auch ohne Konto verwenden.</div>
+</div>
+</section>
+<aside>
+<div class="card"><h2>So funktioniert's</h2><p class="sub">Eine einfache, nachvollziehbare Messung.</p><div class="steps">
+<div class="step"><div class="num">1</div><div><b>Video laden</b><span>Das Video wird lokal im Browser abgespielt.</span></div></div>
+<div class="step"><div class="num">2</div><div><b>Strecke eingeben</b><span>Nutze eine bekannte reale Entfernung in Metern.</span></div></div>
+<div class="step"><div class="num">3</div><div><b>Zeitpunkte markieren</b><span>Markiere die Überquerung der Start- und Ziellinie.</span></div></div>
+<div class="step"><div class="num">4</div><div><b>Ergebnis ansehen</b><span>Die Durchschnittsgeschwindigkeit wird berechnet.</span></div></div>
+</div></div>
+<div class="card notice"><h2>Messgenauigkeit</h2><p class="sub">Die Berechnung nutzt die Zeitpunkte, die du markierst, und die eingegebene Strecke. Die Genauigkeit hängt davon ab, wie exakt du die Linien triffst. Eine automatische Erkennung der Person, Kamerabewegungs-Korrektur und Bild-für-Bild-Geschwindigkeit sind noch nicht eingebaut.</p></div>
+<div class="card history"><h2>Datenschutz</h2><p class="sub">Das Video wird nicht hochgeladen. Nur das Ergebnis wird gespeichert, wenn du angemeldet bist und auf „Ergebnis speichern“ drückst. Du kannst dein Konto auch ohne Speicherung verwenden.</p></div>
+</aside>
+</div><div class="footer">SPEED RACER 1 · Entwickelt für iPhone, iPad und PC</div>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>
