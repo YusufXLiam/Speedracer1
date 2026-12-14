@@ -74,8 +74,8 @@ export function initAiAnalysis(video) {
       for(const [a,b] of links){const p=landmarks[a],q=landmarks[b];if(p&&q&&(p.visibility??1)>.45&&(q.visibility??1)>.45){ctx.beginPath();ctx.moveTo(p.x*overlay.width,p.y*overlay.height);ctx.lineTo(q.x*overlay.width,q.y*overlay.height);ctx.stroke();}}
       for(const p of landmarks)if((p.visibility??1)>.5){ctx.beginPath();ctx.arc(p.x*overlay.width,p.y*overlay.height,Math.max(2,overlay.width/190),0,Math.PI*2);ctx.fill();}
     }
-    corners.forEach((p,i)=>{ctx.fillStyle='#ffcf5a';ctx.beginPath();ctx.arc(p.x*overlay.width,p.y*overlay.height,7,0,Math.PI*2);ctx.fill();ctx.fillText(String(i+1),p.x*overlay.width+9,p.y*overlay.height-9);});
-    if(corners.length===4){ctx.strokeStyle='#ffcf5a';ctx.lineWidth=2;ctx.beginPath();corners.forEach((p,i)=>i?ctx.lineTo(p.x*overlay.width,p.y*overlay.height):ctx.moveTo(p.x*overlay.width,p.y*overlay.height));ctx.closePath();ctx.stroke();}
+    corners.forEach((p,i)=>{const x=p.x/video.videoWidth*overlay.width,y=p.y/video.videoHeight*overlay.height;ctx.fillStyle='#ffcf5a';ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2);ctx.fill();ctx.fillText(String(i+1),x+9,y-9);});
+    if(corners.length===4){ctx.strokeStyle='#ffcf5a';ctx.lineWidth=2;ctx.beginPath();corners.forEach((p,i)=>{const x=p.x/video.videoWidth*overlay.width,y=p.y/video.videoHeight*overlay.height;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.closePath();ctx.stroke();}
   }
   function chart() {
     const c=$('aiChart'),ctx=c.getContext('2d'),w=c.width,h=c.height;
@@ -98,7 +98,7 @@ export function initAiAnalysis(video) {
       return {pose:p,hip,confidence,distance};
     }).filter(x=>x.confidence>.35);
     if(!candidates.length)return null;
-    if(previous)return candidates.sort((a,b)=>(a.distance-0.8*(a.confidence-b.confidence))-(b.distance-0.8*(b.confidence-a.confidence)))[0];
+    if(previous)return candidates.sort((a,b)=>(a.distance-a.confidence*0.1)-(b.distance-b.confidence*0.1))[0];
     return candidates.sort((a,b)=>b.confidence-a.confidence)[0];
   }
   $('aiLoad').addEventListener('click',async()=>{
@@ -185,7 +185,7 @@ export function initAiAnalysis(video) {
         }
       }
       const avg=speedCount?speedSum/speedCount:0;
-      $('aiAvg').textContent?$('aiAvg').textContent=speedCount?avg.toFixed(2)+' km/h':'–':null;
+      $('aiAvg').textContent=speedCount?avg.toFixed(2)+' km/h':'–';
       $('aiMax').textContent=speedCount?max.toFixed(2)+' km/h':'–';
       $('aiTravel').textContent=distance.toFixed(2)+' m';
       $('aiFrames').textContent=String(poseFrames);chart();$('aiExport').disabled=!samples.length;
