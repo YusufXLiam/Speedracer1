@@ -1,7 +1,9 @@
 import { supabase } from './supabase.js';
+import { initAiAnalysis } from './ai.js';
 
 const $ = (id) => document.getElementById(id);
 const video = $('preview');
+initAiAnalysis(video);
 let objectUrl = null;
 let startSeconds = null;
 let endSeconds = null;
