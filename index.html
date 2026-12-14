@@ -62,5 +62,17 @@
       alert('Dein Video ist vorbereitet. Die eigentliche KI-Analyse und das Markieren der Strecke werden im nächsten Entwicklungsschritt ergänzt.');
     });
   </script>
+  <script type="module">
+    import { checkSupabase } from './supabase.js';
+    const status = document.getElementById('supabaseStatus');
+    checkSupabase().then(result => {
+      status.textContent = result.message;
+      status.style.borderColor = result.ok ? '#567a36' : '#796d38';
+      status.style.color = result.ok ? 'var(--lime)' : '#d4d0a3';
+    }).catch(() => {
+      status.textContent = 'Supabase-Client konnte nicht geladen werden';
+      status.style.color = '#d4d0a3';
+    });
+  </script>
 </body>
 </html>
